@@ -2,6 +2,7 @@
 
 - Starter template for projects using capacitor - vue - sqlite plugin
 - Added a storage abstraction layer (in memory - sqlite). Storing data on the cloud could be done easily in the future
+- Added custom migration setup, as I was facing many issues with the db versioning offered by the library 
 
 ## Packages
 
