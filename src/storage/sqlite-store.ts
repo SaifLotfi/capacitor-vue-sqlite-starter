@@ -76,10 +76,11 @@ export class SqliteStore implements IDataStore {
   }
 
   async addPerson(name: string): Promise<void> {
-
+    await this.db.query(`INSERT INTO workers (name) VALUES ('${name}')`)
   }
 
   async getPersons(): Promise<Person[]> {
-
+    const result = await this.db.query('SELECT * FROM person;')
+    return result.values || []
   }
 }
