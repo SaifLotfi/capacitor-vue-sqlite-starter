@@ -11,16 +11,12 @@ import { Capacitor } from '@capacitor/core';
 import { CapacitorSQLite, SQLiteConnection } from '@capacitor-community/sqlite';
 import { defineCustomElements as jeepSqlite } from 'jeep-sqlite/loader';
 
-const app = createApp(App);
-
-app.use(createPinia());
-app.use(router);
-
 const sqliteStore = new SqliteStore();
+const onWeb = Capacitor.getPlatform() === 'web';
 
 window.addEventListener('DOMContentLoaded', async () => {
   try {
-    if (Capacitor.getPlatform() === 'web') {
+    if (onWeb) {
       // Web platform initialization
       await jeepSqlite(window);
       await customElements.whenDefined('jeep-sqlite');
@@ -33,17 +29,22 @@ window.addEventListener('DOMContentLoaded', async () => {
 
     const dataStore = new DataStore(sqliteStore);
 
-    dataStore
-      .connect()
-      .then(() => {
-        app.provide('data-store', dataStore);
-        console.log('Connected To DB');
+    await dataStore.connect();
 
+    const app = createApp(App);
+
+    app.use(createPinia());
+    app.use(router);
+
+    app.provide('data-store', dataStore);
+
+    // to fix an issue I am facing: app is mounted before jeepSqlite is mounted
+    setTimeout(
+      () => {
         app.mount('#app');
-      })
-      .catch((error) => {
-        alert(error);
-      });
+      },
+      onWeb ? 1000 : 0,
+    );
   } catch (err) {
     console.error('Error initializing app:', err);
     throw err;

@@ -1,48 +1,23 @@
 # capacitor-sqlite-starter
 
-This template should help get you started developing with Vue 3 in Vite.
+- Starter template for projects using capacitor - vue - sqlite plugin
 
-## Recommended IDE Setup
+## Packages
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+```bash
+# Install SQLite plugin
+npm install @capacitor-community/sqlite
 
-## Recommended Browser Setup
+# Install jeep-sqlite for web platform support
+npm install jeep-sqlite
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd) 
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+npm install sql.js@1.11 # stick to this version
 
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-pnpm install
+# Install PWA elements (required for web platform)
+npm install @ionic/pwa-elements
 ```
 
-### Compile and Hot-Reload for Development
+## Credits
 
-```sh
-pnpm dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-pnpm build
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-pnpm lint
-```
+- [ionic-vue-sqlite-2024](https://github.com/aaronksaunders/ionic-vue-sqlite-2024/tree/main)
+- [sqlite version issue](https://forum.ionicframework.com/t/problem-capacitor-community-sqlite-with-jeep/247244)

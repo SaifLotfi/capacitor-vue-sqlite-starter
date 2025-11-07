@@ -76,7 +76,7 @@ export class SqliteStore implements IDataStore {
   }
 
   async addPerson(name: string): Promise<void> {
-    await this.db.query(`INSERT INTO workers (name) VALUES ('${name}')`)
+    await this.db.query(`INSERT INTO person (name) VALUES ('${name}')`)
   }
 
   async getPersons(): Promise<Person[]> {
